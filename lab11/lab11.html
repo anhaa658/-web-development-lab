@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHHUB Gallery - Lab 11</title>
+
+    <link rel="stylesheet" href="lab11.css">
+
+    <script src="js/likes.js" defer></script>
+    <script src="js/tabs.js" defer></script>
+    <script src="js/lightbox.js" defer></script>
+    <script src="js/echo.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/tests.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">
+    Үндсэн хэсэг рүү шилжих
+</a>
+
+<nav class="navbar" aria-label="Үндсэн цэс">
+
+    <a class="logo" href="../index.html">
+        TECH<span>HUB</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="../index.html">Нүүр</a>
+        <a href="../lab9/lab9.html">Lab 9</a>
+        <a href="../lab10/lab10.html">Lab 10</a>
+        <a href="#gallery">Цомог</a>
+    </div>
+
+    <button id="themeToggle">
+        ☀ Light Mode
+    </button>
+
+</nav>
+
+<header class="hero">
+    <p>LABORATORY 11</p>
+    <h1>TECHHUB Photo Gallery</h1>
+    <p>DOM · Events · Accessibility · Security</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+    <section class="stats">
+
+        <div class="stat">
+            <p>Нийт зураг</p>
+            <h2 id="totalPhotos">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Таалагдсан зураг</p>
+            <h2 id="totalLikes">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Like үйлдлийн тоо</p>
+            <h2 id="clickCount">0</h2>
+        </div>
+
+    </section>
+
+    <section id="gallery" class="section">
+
+        <h2>Зургийн цомог</h2>
+
+        <label for="searchInput">Зураг хайх</label>
+
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Зургийн нэрээр хайх..."
+            autocomplete="off"
+        >
+
+        <p id="searchEcho" aria-live="polite"></p>
+
+        <div
+            id="tabs"
+            class="tabs"
+            role="tablist"
+            aria-label="Зургийн ангилал"
+        >
+
+            <button
+                id="tab-all"
+                role="tab"
+                data-tab="all"
+                aria-selected="true"
+                aria-controls="photoPanel"
+                tabindex="0"
+            >
+                Бүгд
+            </button>
+
+            <button
+                id="tab-nature"
+                role="tab"
+                data-tab="nature"
+                aria-selected="false"
+                aria-controls="photoPanel"
+                tabindex="-1"
+            >
+                Байгаль
+            </button>
+
+            <button
+                id="tab-city"
+                role="tab"
+                data-tab="city"
+                aria-selected="false"
+                aria-controls="photoPanel"
+                tabindex="-1"
+            >
+                Хот
+            </button>
+
+            <button
+                id="tab-tech"
+                role="tab"
+                data-tab="tech"
+                aria-selected="false"
+                aria-controls="photoPanel"
+                tabindex="-1"
+            >
+                Технологи
+            </button>
+
+        </div>
+
+        <div
+            id="photoPanel"
+            role="tabpanel"
+            aria-labelledby="tab-all"
+            tabindex="0"
+        >
+
+            <p id="resultCount" aria-live="polite"></p>
+
+            <div id="photoGrid" class="gallery"></div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>JavaScript тест</h2>
+
+        <div class="test-panel">
+
+            <button id="runTests">
+                Тест ажиллуулах
+            </button>
+
+            <pre id="testResults" aria-live="polite"></pre>
+
+        </div>
+
+    </section>
+
+</main>
+
+<dialog id="lightbox" aria-labelledby="lightboxCaption">
+
+    <div class="lightbox-content">
+
+        <button
+            id="closeLightbox"
+            class="close-btn"
+            aria-label="Зураг хаах"
+            autofocus
+        >
+            ✕
+        </button>
+
+        <button
+            id="prevPhoto"
+            class="arrow prev"
+            aria-label="Өмнөх зураг"
+        >
+            ❮
+        </button>
+
+        <img id="lightboxImage" alt="">
+
+        <button
+            id="nextPhoto"
+            class="arrow next"
+            aria-label="Дараагийн зураг"
+        >
+            ❯
+        </button>
+
+        <p id="lightboxCaption" aria-live="polite"></p>
+
+    </div>
+
+</dialog>
+
+<footer>
+    <p>© 2026 TECHHUB Gallery</p>
+    <p>Lab 11 — DOM and Events</p>
+</footer>
+
+</body>
+</html>
