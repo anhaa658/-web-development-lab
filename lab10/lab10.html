@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHHUB Gallery - Lab 10</title>
+
+    <link rel="stylesheet" href="lab10.css">
+
+    <script src="../lab9/js/validators.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/photoTools.js" defer></script>
+    <script src="js/objectTools.js" defer></script>
+    <script src="js/album.js" defer></script>
+    <script src="js/bugs.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/tests.js" defer></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="../index.html">
+        TECH<span>HUB</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="../index.html">Нүүр</a>
+        <a href="../lab9/lab9.html">Lab 9</a>
+        <a href="#gallery">Цомог</a>
+        <a href="#featured">Онцлох</a>
+        <a href="#addPhoto">Зураг нэмэх</a>
+    </div>
+
+    <button id="themeToggle">☀ Light Mode</button>
+</nav>
+
+<header class="hero">
+    <p>LABORATORY 10</p>
+    <h1>TECHHUB Photo Album</h1>
+    <p>Functions · Arrays · Objects · Classes</p>
+</header>
+
+<main>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Нийт зураг</span>
+            <h2 id="totalPhotos">0</h2>
+        </div>
+
+        <div class="stat">
+            <span>Нийт Like</span>
+            <h2 id="totalLikes">0</h2>
+        </div>
+
+        <div class="stat">
+            <span>Байршлын тоо</span>
+            <h2 id="totalPlaces">0</h2>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+
+        <h2>Зургийн цомог</h2>
+
+        <div class="filters">
+
+            <input id="searchInput"
+                   type="search"
+                   placeholder="Зургийн нэрээр хайх..."
+                   aria-label="Зураг хайх">
+
+            <select id="placeFilter" aria-label="Байршил">
+                <option value="">Бүх байршил</option>
+            </select>
+
+            <select id="sortFilter" aria-label="Эрэмбэлэх">
+                <option value="default">Үндсэн дараалал</option>
+                <option value="likes">Олон Like</option>
+                <option value="name">Нэрээр</option>
+                <option value="date">Шинэ огноогоор</option>
+            </select>
+
+        </div>
+
+        <p id="resultCount"></p>
+
+        <div id="photoGrid" class="gallery"></div>
+
+    </section>
+
+    <section id="featured" class="section">
+
+        <h2>⭐ Онцлох зургууд</h2>
+
+        <p class="description">
+            Хамгийн олон Like авсан 3 зураг
+        </p>
+
+        <div id="featuredGrid" class="gallery"></div>
+
+    </section>
+
+    <section id="addPhoto" class="section">
+
+        <h2>Шинэ зураг нэмэх</h2>
+
+        <form id="addPhotoForm" novalidate>
+
+            <label for="photoName">Зургийн нэр</label>
+            <input id="photoName" type="text"
+                   placeholder="Зургийн нэр">
+
+            <small id="photoNameError" class="error"></small>
+
+            <label for="photoPlace">Байршил</label>
+            <input id="photoPlace" type="text"
+                   placeholder="Улаанбаатар">
+
+            <small id="photoPlaceError" class="error"></small>
+
+            <label for="photoDate">Огноо</label>
+            <input id="photoDate" type="date">
+
+            <small id="photoDateError" class="error"></small>
+
+            <button type="submit" class="btn">
+                Зураг нэмэх
+            </button>
+
+            <p id="formResult" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <section class="section">
+        <h2>JavaScript тест</h2>
+
+        <div class="test-panel">
+            <p>Функцүүдийн ажиллагааг шалгах</p>
+
+            <button class="btn" id="runTests">
+                Тест ажиллуулах
+            </button>
+
+            <pre id="testResults"></pre>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 TECHHUB Gallery</p>
+    <p>Lab 10 — JavaScript Data Processing</p>
+</footer>
+
+</body>
+</html>
