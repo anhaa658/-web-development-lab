@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Лаборатори 05 - Responsive Website</title>
+
+    <link rel="stylesheet" href="lab5.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="lab5.html" class="logo">
+                TECH<span>HUB</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Навигацийн цэс"
+                    aria-controls="navbar"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <nav class="navbar" id="navbar">
+                <a href="index.html">Нүүр</a>
+                <a href="#about">Бидний тухай</a>
+                <a href="#services">Технологи</a>
+                <a href="#contact">Холбоо барих</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="hero" id="about">
+
+            <span class="badge">LABORATORY 05</span>
+
+            <h1>Технологийн ирээдүйг бүтээцгээе</h1>
+
+            <p>
+                Бүх төрлийн төхөөрөмжид тохирох
+                Responsive веб хуудас.
+            </p>
+
+            <a href="#services" class="btn">
+                Дэлгэрэнгүй үзэх
+            </a>
+
+        </section>
+
+        <section class="services" id="services">
+
+            <h2 class="section-title">
+                Технологийн чиглэлүүд
+            </h2>
+
+            <p class="section-description">
+                Орчин үеийн мэдээллийн технологийн
+                үндсэн чиглэлүүдтэй танилцана уу.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Веб хөгжүүлэлт</h3>
+                    <p>
+                        HTML, CSS, JavaScript ашиглан
+                        веб сайт хөгжүүлэх.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🔐</div>
+                    <h3>Кибер аюулгүй байдал</h3>
+                    <p>
+                        Мэдээлэл болон сүлжээг
+                        цахим халдлагаас хамгаалах.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>Хиймэл оюун ухаан</h3>
+                    <p>
+                        Машин сургалт болон ухаалаг
+                        системийг хөгжүүлэх.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Компьютерийн сүлжээ</h3>
+                    <p>
+                        Сүлжээний бүтэц болон
+                        өгөгдөл дамжуулалтыг судлах.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🗄️</div>
+                    <h3>Мэдээллийн сан</h3>
+                    <p>
+                        Өгөгдлийг хадгалах, боловсруулах,
+                        удирдах технологи.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">☁️</div>
+                    <h3>Үүлэн технологи</h3>
+                    <p>
+                        Интернэтэд суурилсан тооцоолол
+                        болон хадгалалтын үйлчилгээ.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer" id="contact">
+
+        <div class="footer-container">
+
+            <div>
+                <h3>TECHHUB</h3>
+                <p>Веб зохиомж - Лаборатори 05</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="lab2.html">Лаб 2</a>
+                <a href="lab3.html">Лаб 3</a>
+                <a href="lab4.html">Лаб 4</a>
+                <a href="lab5.html">Лаб 5</a>
+            </div>
+
+            <p>&copy; 2026 TECHHUB</p>
+
+        </div>
+
+    </footer>
+
+    <script>
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navbar =
+            document.getElementById("navbar");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen =
+                navbar.classList.toggle("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded", String(isOpen)
+            );
+
+            menuToggle.textContent =
+                isOpen ? "✕" : "☰";
+
+        });
+
+        navbar.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navbar.classList.remove("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded", "false"
+                );
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

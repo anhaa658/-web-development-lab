@@ -1,0 +1,337 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+/* Үндсэн өнгө */
+
+:root {
+    --background: #0b1120;
+    --surface: #151e30;
+    --primary: #8b5cf6;
+    --secondary: #22d3ee;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #263449;
+}
+
+/* Ерөнхий тохиргоо */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER - FLEXBOX */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 6%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* NAVIGATION - FLEXBOX */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(
+        135deg,
+        #1e1b4b,
+        #0f172a,
+        #312e81
+    );
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    color: #c4b5fd;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 20px 0 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #7c3aed;
+    transform: translateY(-3px);
+}
+
+/* ҮНДСЭН LAYOUT - CSS GRID */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    gap: 30px;
+    max-width: 1500px;
+    margin: 40px auto;
+    padding: 0 5%;
+}
+
+.section-title {
+    font-size: 26px;
+    margin: 0 0 25px;
+    color: var(--text);
+}
+
+/* КАРТУУД - 3 БАГАНАТАЙ CSS GRID */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* КАРТЫН ЗАГВАР */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px #8b5cf620;
+}
+
+.card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+    background: #8b5cf620;
+    border-radius: 12px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin: 5px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 15px;
+}
+
+.tag {
+    margin-top: auto;
+    padding: 5px 12px;
+    background: #8b5cf620;
+    color: #c4b5fd;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-box {
+    background: var(--surface);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.sidebar-box h2 {
+    font-size: 18px;
+    color: #c4b5fd;
+    margin: 0 0 15px;
+}
+
+.sidebar-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-box li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.sidebar-box li:last-child {
+    border-bottom: none;
+}
+
+.lab-links a {
+    text-decoration: none;
+    color: var(--muted);
+}
+
+.lab-links a:hover {
+    color: var(--secondary);
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.technology-list span {
+    background: #263449;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* FOOTER - FLEXBOX */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px 6%;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.footer h3 {
+    color: var(--primary);
+    margin: 0;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 1fr) 240px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        gap: 5px;
+    }
+
+    .navbar a {
+        padding: 6px 10px;
+    }
+}

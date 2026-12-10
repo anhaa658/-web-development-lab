@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаборатори 02 - Оюутны анкет</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        h2 {
+            color: #1e3a5f;
+        }
+
+        fieldset {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        label {
+            display: inline-block;
+            margin: 8px 0;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]),
+        select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            background: #2563eb;
+        }
+
+        button[type="reset"] {
+            background: #64748b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        footer {
+            background: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #result {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Оюутны бүртгэлийн портал</h1>
+
+        <nav>
+            <ul>
+                <li><a href="../index.html">Нүүр</a></li>
+                <li><a href="#registration">Анкет</a></li>
+                <li><a href="#interests">Сонирхол</a></li>
+                <li><a href="#grades">Дүн</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <article>
+            <section id="registration">
+                <h2>Хэрэглэгчийн анкет бөглөх</h2>
+                <p>Доорх мэдээллийг бүрэн бөглөнө үү.</p>
+
+                <form id="registrationForm"
+                      action="#"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <fieldset>
+                        <legend>Хувийн мэдээлэл</legend>
+
+                        <label for="fullname">Овог нэр:</label>
+                        <input type="text"
+                               id="fullname"
+                               name="fullname"
+                               placeholder="Овог нэрээ оруулна уу"
+                               required
+                               minlength="2">
+
+                        <label for="email">Цахим хаяг:</label>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="example@gmail.com"
+                               required>
+
+                        <label for="password">Нууц үг:</label>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               minlength="6"
+                               required>
+
+                        <label for="phone">Утасны дугаар:</label>
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               pattern="[0-9]{8}"
+                               placeholder="88112233"
+                               title="8 оронтой утасны дугаар оруулна уу"
+                               required>
+
+                        <label for="dob">Төрсөн огноо:</label>
+                        <input type="date"
+                               id="dob"
+                               name="dob"
+                               required>
+
+                        <fieldset>
+                            <legend>Хүйс</legend>
+
+                            <input type="radio"
+                                   id="male"
+                                   name="gender"
+                                   value="male"
+                                   required>
+                            <label for="male">Эрэгтэй</label>
+
+                            <input type="radio"
+                                   id="female"
+                                   name="gender"
+                                   value="female">
+                            <label for="female">Эмэгтэй</label>
+                        </fieldset>
+
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Боловсрол ба сонирхол</legend>
+
+                        <label for="degree">Суралцаж буй түвшин:</label>
+
+                        <select id="degree" name="degree" required>
+                            <option value="">-- Сонгоно уу --</option>
+                            <option value="bachelor">Бакалавр</option>
+                            <option value="master">Магистр</option>
+                            <option value="doctor">Докторант</option>
+                        </select>
+
+                        <fieldset>
+                            <legend>Сонирхож буй технологи</legend>
+
+                            <input type="checkbox"
+                                   id="html"
+                                   name="skills"
+                                   value="HTML">
+                            <label for="html">HTML5 / CSS3</label>
+                            <br>
+
+                            <input type="checkbox"
+                                   id="js"
+                                   name="skills"
+                                   value="JavaScript">
+                            <label for="js">JavaScript</label>
+                            <br>
+
+                            <input type="checkbox"
+                                   id="python"
+                                   name="skills"
+                                   value="Python">
+                            <label for="python">Python</label>
+                        </fieldset>
+
+                        <label for="avatar">Профайл зураг:</label>
+                        <input type="file"
+                               id="avatar"
+                               name="avatar"
+                               accept="image/*">
+
+                        <label for="bio">Өөрийн тухай:</label>
+                        <textarea id="bio"
+                                  name="bio"
+                                  rows="4"
+                                  placeholder="Өөрийн товч танилцуулгыг бичнэ үү"></textarea>
+
+                    </fieldset>
+
+                    <button type="submit">Анкет илгээх</button>
+                    <button type="reset">Дахин эхлүүлэх</button>
+
+                    <p id="result" role="status"></p>
+
+                </form>
+            </section>
+        </article>
+
+        <section id="interests">
+            <h2>Миний сонирхол</h2>
+
+            <ul>
+                <li>Веб хөгжүүлэлт</li>
+                <li>Кибер аюулгүй байдал</li>
+                <li>Компьютер тоглоом</li>
+            </ul>
+        </section>
+
+        <section id="grades">
+            <h2>Миний дүн</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Хичээл</th>
+                        <th scope="col">Дүн</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Веб зохиомж</td>
+                        <td>95</td>
+                    </tr>
+
+                    <tr>
+                        <td>Мэдээллийн сан</td>
+                        <td>88</td>
+                    </tr>
+
+                    <tr>
+                        <td>Алгоритм</td>
+                        <td>92</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Веб зохиомж хичээл.</p>
+        <p>Лабораторийн ажил №02</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            result.textContent =
+                "Анкетын мэдээлэл шалгалтад амжилттай тэнцлээ!";
+        });
+
+        form.addEventListener("reset", function() {
+            result.textContent = "";
+        });
+    </script>
+
+</body>
+</html>

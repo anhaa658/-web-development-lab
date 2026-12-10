@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаборатори 03 - CSS бүртгэлийн форм</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="main-title">Оюутны бүртгэлийн портал</h1>
+
+        <nav class="navigation">
+            <a href="index.html">Нүүр</a>
+            <a href="lab2.html">Лаб 2</a>
+            <a href="lab3.html">Лаб 3</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <article class="card">
+
+            <section>
+                <span class="badge">LAB 03</span>
+
+                <h2 class="section-title">Бүртгэлийн анкет</h2>
+
+                <p class="description">
+                    Өөрийн мэдээллийг үнэн зөв бөглөнө үү.
+                </p>
+
+                <form id="registrationForm" method="POST"
+                      enctype="multipart/form-data">
+
+                    <fieldset class="form-section">
+
+                        <legend>Хувийн мэдээлэл</legend>
+
+                        <div class="form-group">
+                            <label for="fullname">Овог нэр</label>
+                            <input class="form-input"
+                                   type="text"
+                                   id="fullname"
+                                   name="fullname"
+                                   placeholder="Овог нэрээ оруулна уу"
+                                   required minlength="2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Цахим хаяг</label>
+                            <input class="form-input"
+                                   type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="example@gmail.com"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Нууц үг</label>
+                            <input class="form-input"
+                                   type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="6-аас дээш тэмдэгт"
+                                   required minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Утасны дугаар</label>
+                            <input class="form-input"
+                                   type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="88112233"
+                                   pattern="[0-9]{8}"
+                                   title="8 оронтой дугаар оруулна уу"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Төрсөн огноо</label>
+                            <input class="form-input"
+                                   type="date"
+                                   id="dob"
+                                   name="dob"
+                                   required>
+                        </div>
+
+                        <fieldset class="choice-group">
+                            <legend>Хүйс</legend>
+
+                            <input type="radio" id="male"
+                                   name="gender" value="male" required>
+                            <label for="male">Эрэгтэй</label>
+
+                            <input type="radio" id="female"
+                                   name="gender" value="female">
+                            <label for="female">Эмэгтэй</label>
+                        </fieldset>
+
+                    </fieldset>
+
+                    <fieldset class="form-section">
+
+                        <legend>Боловсрол ба сонирхол</legend>
+
+                        <div class="form-group">
+                            <label for="degree">Суралцаж буй түвшин</label>
+
+                            <select class="form-input"
+                                    id="degree" name="degree" required>
+
+                                <option value="">Сонгоно уу</option>
+                                <option value="bachelor">Бакалавр</option>
+                                <option value="master">Магистр</option>
+                                <option value="doctor">Докторант</option>
+
+                            </select>
+                        </div>
+
+                        <fieldset class="choice-group">
+                            <legend>Сонирхож буй технологи</legend>
+
+                            <input type="checkbox" id="html"
+                                   name="skills" value="HTML">
+                            <label for="html">HTML / CSS</label>
+
+                            <input type="checkbox" id="js"
+                                   name="skills" value="JavaScript">
+                            <label for="js">JavaScript</label>
+
+                            <input type="checkbox" id="python"
+                                   name="skills" value="Python">
+                            <label for="python">Python</label>
+                        </fieldset>
+
+                        <div class="form-group">
+                            <label for="avatar">Профайл зураг</label>
+
+                            <input class="form-input"
+                                   type="file"
+                                   id="avatar"
+                                   name="avatar"
+                                   accept="image/*">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio">Өөрийн тухай</label>
+
+                            <textarea class="form-input"
+                                      id="bio"
+                                      name="bio"
+                                      rows="4"
+                                      placeholder="Товч танилцуулга бичнэ үү"></textarea>
+                        </div>
+
+                    </fieldset>
+
+                    <div class="button-group">
+
+                        <button class="btn btn-submit" type="submit">
+                            Анкет илгээх
+                        </button>
+
+                        <button class="btn btn-reset" type="reset">
+                            Дахин эхлүүлэх
+                        </button>
+
+                    </div>
+
+                    <p id="result" class="result" role="status"></p>
+
+                </form>
+            </section>
+
+        </article>
+
+        <section class="card">
+            <h2 class="section-title">Миний сонирхол</h2>
+
+            <ul class="interest-list">
+                <li>Веб хөгжүүлэлт</li>
+                <li>Кибер аюулгүй байдал</li>
+                <li>Компьютер тоглоом</li>
+            </ul>
+        </section>
+
+        <section class="card">
+
+            <h2 class="section-title">Миний дүн</h2>
+
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Хичээл</th>
+                        <th scope="col">Дүн</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Веб зохиомж</td>
+                        <td>95</td>
+                    </tr>
+
+                    <tr>
+                        <td>Мэдээллийн сан</td>
+                        <td>88</td>
+                    </tr>
+
+                    <tr>
+                        <td>Алгоритм</td>
+                        <td>92</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Веб зохиомж хичээл</p>
+        <p>Лабораторийн ажил №03</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            result.textContent =
+                "Анкетын мэдээлэл шалгалтад амжилттай тэнцлээ!";
+        });
+
+        form.addEventListener("reset", function() {
+            result.textContent = "";
+        });
+    </script>
+
+</body>
+</html>
