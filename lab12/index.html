@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHHUB - Lab 12</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="js/asyncTools.js" defer></script>
+    <script src="js/mockApi.js" defer></script>
+    <script src="js/checker.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="tests/run-tests.js" defer></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="../index.html">
+        TECH<span>HUB</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="../index.html">Нүүр</a>
+        <a href="../lab10/lab10.html">Lab 10</a>
+        <a href="../lab11/lab11.html">Lab 11</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <p>LABORATORY 12</p>
+    <h1>Сугалааны дугаар шалгах</h1>
+    <p>Async / Await · Promise · Timeout · Retry</p>
+    <p>Туршилтын жишиг сервер</p>
+</header>
+
+<main>
+
+    <section class="panel">
+
+        <h2>Сугалааны дугаар оруулах</h2>
+
+        <form id="checkForm">
+
+            <label for="numbers">
+                Сугалааны дугаарууд
+            </label>
+
+            <textarea
+                id="numbers"
+                rows="5"
+                placeholder="100001, 100002, 100003"
+                required
+            >100001, 100002, 100003, 100004, 100005</textarea>
+
+            <p class="muted">
+                Дугааруудыг таслал, зай эсвэл шинэ мөрөөр тусгаарлана.
+            </p>
+
+            <label for="mode">Шалгах горим</label>
+
+            <select id="mode">
+                <option value="1">Дараалан шалгах</option>
+                <option value="3" selected>3-аар зэрэг шалгах</option>
+                <option value="all">Бүгдийг зэрэг шалгах</option>
+            </select>
+
+            <label for="timeout">Timeout (ms)</label>
+
+            <input
+                type="number"
+                id="timeout"
+                value="1500"
+                min="100"
+                max="10000"
+                required
+            >
+
+            <label for="retries">Дахин оролдох тоо</label>
+
+            <input
+                type="number"
+                id="retries"
+                value="1"
+                min="0"
+                max="3"
+                required
+            >
+
+            <div class="actions">
+
+                <button id="submitBtn" type="submit">
+                    Дугаар шалгах
+                </button>
+
+                <button
+                    id="cancelBtn"
+                    class="danger"
+                    type="button"
+                    disabled
+                >
+                    Цуцлах
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="status" role="status"></p>
+
+        <progress id="progress" value="0" max="1"></progress>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <p>Нийт дугаар</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Хожсон</p>
+            <h2 id="winCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Алдаатай</p>
+            <h2 id="errorCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Хугацаа</p>
+            <h2 id="elapsedTime">0 ms</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Шалгалтын үр дүн</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дугаар</th>
+                        <th>Төлөв</th>
+                        <th>Үр дүн</th>
+                        <th>Хугацаа</th>
+                    </tr>
+                </thead>
+
+                <tbody id="results"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Гүйцэтгэлийн туршилт</h2>
+
+        <p>
+            Таван дугаарыг гурван өөр горимоор шалгаж,
+            хугацааг харьцуулна.
+        </p>
+
+        <button id="benchmarkBtn">
+            Хугацаа хэмжих
+        </button>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Горим</th>
+                        <th>Онолын хугацаа</th>
+                        <th>Бодит хугацаа</th>
+                    </tr>
+                </thead>
+
+                <tbody id="benchmarkResults"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Автомат тест</h2>
+
+        <button id="testBtn">
+            45 тест ажиллуулах
+        </button>
+
+        <pre id="testResults" aria-live="polite"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Туршилтын дугаарууд</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Дугаар</th>
+                        <th>Үр дүн</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>100001</td>
+                        <td>Хожсон</td>
+                    </tr>
+                    <tr>
+                        <td>100002</td>
+                        <td>Хожоогүй</td>
+                    </tr>
+                    <tr>
+                        <td>100003</td>
+                        <td>Хожсон</td>
+                    </tr>
+                    <tr>
+                        <td>999999</td>
+                        <td>Timeout</td>
+                    </tr>
+                    <tr>
+                        <td>888888</td>
+                        <td>Server error</td>
+                    </tr>
+                    <tr>
+                        <td>abc</td>
+                        <td>Invalid</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 TECHHUB</p>
+    <p>Lab 12 — Asynchronous JavaScript</p>
+</footer>
+
+</body>
+</html>
