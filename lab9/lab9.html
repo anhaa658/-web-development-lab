@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHHUB Gallery - Lab 9</title>
+
+    <link rel="stylesheet" href="lab9.css">
+
+    <script src="js/experiments.js" defer></script>
+    <script src="js/algorithms.js" defer></script>
+    <script src="js/validators.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="../index.html">
+        TECH<span>HUB</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="../index.html">Нүүр</a>
+        <a href="../lab6/lab6.html">Лаб 6</a>
+        <a href="#gallery">Цомог</a>
+        <a href="#feedback">Санал хүсэлт</a>
+        <a href="#algorithms">Алгоритм</a>
+    </div>
+
+    <button id="themeToggle" type="button">
+        ☀ Light Mode
+    </button>
+</nav>
+
+<header class="hero">
+    <span class="badge">LABORATORY 09</span>
+    <h1>TECHHUB Gallery</h1>
+    <p>JavaScript Algorithms & Form Validation</p>
+    <a class="btn" href="#gallery">Цомог үзэх</a>
+</header>
+
+<main>
+
+    <section id="gallery" class="section">
+        <h2>Зургийн цомог</h2>
+
+        <div class="gallery">
+
+            <article class="card">
+                <img src="../lab6/img/photo1.jpg" alt="Цомгийн зураг 1">
+                <h3>Зураг 01</h3>
+            </article>
+
+            <article class="card">
+                <img src="../lab6/img/photo2.jpg" alt="Цомгийн зураг 2">
+                <h3>Зураг 02</h3>
+            </article>
+
+            <article class="card">
+                <img src="../lab6/img/photo3.jpg" alt="Цомгийн зураг 3">
+                <h3>Зураг 03</h3>
+            </article>
+
+            <article class="card">
+                <img src="../lab6/img/photo4.jpg" alt="Цомгийн зураг 4">
+                <h3>Зураг 04</h3>
+            </article>
+
+            <article class="card">
+                <img src="../lab6/img/photo5.jpg" alt="Цомгийн зураг 5">
+                <h3>Зураг 05</h3>
+            </article>
+
+            <article class="card">
+                <img src="../lab6/img/photo6.jpg" alt="Цомгийн зураг 6">
+                <h3>Зураг 06</h3>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="feedback" class="section">
+
+        <h2>Санал хүсэлт</h2>
+
+        <form id="feedbackForm" novalidate>
+
+            <div class="form-group">
+                <label for="name">Таны нэр</label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="Нэрээ оруулна уу"
+                       autocomplete="name"
+                       aria-describedby="nameError"
+                       required>
+
+                <small class="error" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">И-мэйл хаяг</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="example@gmail.com"
+                       autocomplete="email"
+                       aria-describedby="emailError"
+                       required>
+
+                <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Нууц үг</label>
+
+                <div class="password-box">
+                    <input type="password"
+                           id="password"
+                           placeholder="Хамгийн багадаа 8 тэмдэгт"
+                           autocomplete="new-password"
+                           aria-describedby="passwordError"
+                           required>
+
+                    <button id="showPassword" type="button">
+                        Харах
+                    </button>
+                </div>
+
+                <small class="error" id="passwordError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Санал хүсэлт</label>
+
+                <textarea id="message"
+                          rows="5"
+                          placeholder="Санал хүсэлтээ бичнэ үү"
+                          aria-describedby="messageError messageCount"
+                          required></textarea>
+
+                <div id="messageCount">0 / 500</div>
+
+                <small class="error" id="messageError"></small>
+            </div>
+
+            <button class="btn submit-btn" type="submit">
+                Илгээх
+            </button>
+
+            <p id="formResult" role="status"></p>
+
+        </form>
+    </section>
+
+    <section id="algorithms" class="section">
+
+        <h2>JavaScript алгоритмын туршилт</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Функц</th>
+                        <th>Оролт</th>
+                        <th>Үр дүн</th>
+                    </tr>
+                </thead>
+
+                <tbody id="algorithmResults"></tbody>
+            </table>
+        </div>
+
+        <button class="btn" id="runTests" type="button">
+            Туршилт ажиллуулах
+        </button>
+
+        <p class="hint">
+            Нэмэлт үр дүнг F12 → Console хэсгээс харна.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 TECHHUB Gallery</p>
+    <p>Lab 9 — JavaScript Fundamentals</p>
+</footer>
+
+</body>
+</html>
