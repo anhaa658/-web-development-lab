@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаборатори 06 - TECHHUB Gallery</title>
+
+    <link rel="stylesheet" href="lab6.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            TECH<span>HUB</span>
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Нүүр</a>
+            <a href="lab4.html">Лаб 4</a>
+            <a href="lab5.html">Лаб 5</a>
+            <a href="lab6.html" class="active">Лаб 6</a>
+        </nav>
+
+        <button id="themeToggle" type="button"
+                aria-label="Цайвар горим"
+                aria-pressed="false">
+            ☀ Light Mode
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <span class="badge">LABORATORY 06</span>
+
+            <svg class="hero-icon"
+                 viewBox="0 0 100 100"
+                 width="80"
+                 height="80"
+                 role="img"
+                 aria-label="Зургийн цомог">
+
+                <rect x="5" y="5" width="90"
+                      height="90" rx="20" fill="#8b5cf6"/>
+
+                <circle cx="70" cy="28" r="10"
+                        fill="white"/>
+
+                <path d="M15 80 L40 35 L60 60 L75 45 L90 80 Z"
+                      fill="white"/>
+
+            </svg>
+
+            <h1>TECHHUB Gallery</h1>
+
+            <p>
+                CSS3 Animation, Transform болон Multimedia
+                ашигласан интерактив зургийн цомог.
+            </p>
+
+            <a href="#gallery" class="btn">
+                Цомог үзэх
+            </a>
+
+        </section>
+
+        <section class="gallery-section" id="gallery">
+
+            <h2>Зургийн цомог</h2>
+
+            <p class="description">
+                Зурган дээр дарж дэлгэрэнгүй мэдээллийг үзнэ үү.
+            </p>
+
+            <div class="gallery">
+
+                <article class="flip-card" style="--i: 0">
+
+                    <button class="flip-button"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="flip-inner">
+
+                            <span class="front">
+                                <img src="img/photo1.jpg"
+                                     alt="Үзэсгэлэнт уулс">
+                                <span>Байгаль</span>
+                            </span>
+
+                            <span class="back">
+                                <strong>Байгаль</strong>
+                                <span>Байгалийн үзэсгэлэнт тогтоц.</span>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </article>
+
+                <article class="flip-card" style="--i: 1">
+
+                    <button class="flip-button"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="flip-inner">
+
+                            <span class="front">
+                                <img src="img/photo2.jpg"
+                                     alt="Орчин үеийн хот">
+                                <span>Хот</span>
+                            </span>
+
+                            <span class="back">
+                                <strong>Хот</strong>
+                                <span>Орчин үеийн хотын амьдрал.</span>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </article>
+
+                <article class="flip-card" style="--i: 2">
+
+                    <button class="flip-button"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="flip-inner">
+
+                            <span class="front">
+                                <img src="img/photo3.jpg"
+                                     alt="Компьютерийн технологи">
+                                <span>Технологи</span>
+                            </span>
+
+                            <span class="back">
+                                <strong>Технологи</strong>
+                                <span>Дижитал ертөнцийн хөгжил.</span>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </article>
+
+                <article class="flip-card" style="--i: 3">
+
+                    <button class="flip-button"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="flip-inner">
+
+                            <span class="front">
+                                <img src="img/photo4.jpg"
+                                     alt="Далайн эрэг">
+                                <span>Далай</span>
+                            </span>
+
+                            <span class="back">
+                                <strong>Далай</strong>
+                                <span>Далайн үзэсгэлэнт эрэг.</span>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </article>
+
+                <article class="flip-card" style="--i: 4">
+
+                    <button class="flip-button"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="flip-inner">
+
+                            <span class="front">
+                                <img src="img/photo5.jpg"
+                                     alt="Одтой тэнгэр">
+                                <span>Сансар</span>
+                            </span>
+
+                            <span class="back">
+                                <strong>Сансар</strong>
+                                <span>Одод болон огторгуйн гайхамшиг.</span>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </article>
+
+                <article class="flip-card" style="--i: 5">
+
+                    <button class="flip-button"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="flip-inner">
+
+                            <span class="front">
+                                <img src="img/photo6.jpg"
+                                     alt="Ногоон ой">
+                                <span>Ой мод</span>
+                            </span>
+
+                            <span class="back">
+                                <strong>Ой мод</strong>
+                                <span>Ногоон байгаль, цэвэр агаар.</span>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="media-section" id="media">
+
+            <h2>Multimedia</h2>
+
+            <div class="media-grid">
+
+                <article class="media-card">
+
+                    <h3>HTML5 Video</h3>
+
+                    <video controls
+                           preload="metadata"
+                           playsinline
+                           aria-label="Байгалийн дүрс бичлэг">
+
+                        <source src="video/clip.mp4"
+                                type="video/mp4">
+
+                        <source src="video/clip.webm"
+                                type="video/webm">
+
+                        <track src="video/clip.mn.vtt"
+                               kind="captions"
+                               srclang="mn"
+                               label="Монгол"
+                               default>
+
+                        Таны браузер видео дэмжихгүй байна.
+
+                    </video>
+
+                    <p>Монгол хэл дээрх тайлбартай видео.</p>
+
+                </article>
+
+                <article class="media-card">
+
+                    <h3>YouTube Video</h3>
+
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE"
+                        title="YouTube танилцуулга видео"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        sandbox="allow-scripts allow-same-origin allow-presentation"
+                        allow="encrypted-media; fullscreen"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p>Iframe ашиглан оруулсан видео.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <h3>TECHHUB</h3>
+
+        <p>CSS3 Animation | Transform | Multimedia</p>
+
+        <p>&copy; 2026 Веб зохиомж - Лаборатори 06</p>
+
+    </footer>
+
+</body>
+</html>
